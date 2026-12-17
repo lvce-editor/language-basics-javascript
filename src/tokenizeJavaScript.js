@@ -93,10 +93,8 @@ export const TokenMap = {
 const RE_KEYWORD =
   /^(?:as|assert|async|await|break|case|catch|class|const|continue|debugger|default|delete|do|else|enum|export|extends|false|finally|for|from|function|if|implements|import|in|Infinity|instanceof|interface|let|new|null|of|package|private|protected|public|return|super|switch|static|this|throw|try|true|typeof|undefined|var|void|while|with|yield)\b/
 
-const RE_IMPORT_ASSERTION_PREFIX =
-  /^\s*import\b.*(?:"[^"]*"|'[^']*'|`[^`]*`)\s*$/
-const RE_IMPORT_SOURCE =
-  /(?:\bfrom\s*(?:"[^"]*"|'[^']*'|`[^`]*`)|^\s*import\s*(?:"[^"]*"|'[^']*'|`[^`]*`))/
+const RE_IMPORT_ASSERTION_PREFIX = /^\s*import\b.*(?:"[^"]*"|'[^']*'|`[^`]*`)\s*$/
+const RE_IMPORT_SOURCE = /(?:\bfrom\s*(?:"[^"]*"|'[^']*'|`[^`]*`)|^\s*import\s*(?:"[^"]*"|'[^']*'|`[^`]*`))/
 
 const RE_CURLY_OPEN = /^\{/
 const RE_CURLY_CLOSE = /^\}/
@@ -108,8 +106,7 @@ const RE_COLON = /^:/
 const RE_NUMERIC_SEPARATOR =
   /^(?!0[0-9]*_[0-9])(?=[0-9A-Fa-f._eE+-bBxXoO]*_)(?:0[xX][0-9a-fA-F](?:_?[0-9a-fA-F])*n?|0[bB][01](?:_?[01])*n?|0[oO][0-7](?:_?[0-7])*n?|[0-9](?:_?[0-9])*(?:n|(?:\.(?:[0-9](?:_?[0-9])*)?(?!_)(?![0-9][0-9_]*[eE])(?![eE][+-]?_))?(?:[eE](?:\+|-)?[0-9](?:_?[0-9])*)?)|\.[0-9](?:_?[0-9])*(?:[eE](?:\+|-)?[0-9](?:_?[0-9])*)?)(?!\.(?:[0-9]|_)*_)(?!\.(?:[0-9]|_)*[eE][+-]?_)\b/
 
-const RE_NUMERIC =
-  /^((0(x|X)[0-9a-fA-F]*)|(([0-9]+\.?[0-9]*)|(\.[0-9]+))((e|E)(\+|-)?[0-9]+)?)\b/
+const RE_NUMERIC = /^((0(x|X)[0-9a-fA-F]*)|(([0-9]+\.?[0-9]*)|(\.[0-9]+))((e|E)(\+|-)?[0-9]+)?)\b/
 
 const RE_NUMERIC_OCTAL = /0(?:o|O)?[0-7][0-7_]*(n)?\b/
 const RE_LINE_COMMENT_START = /^\/\//
@@ -141,8 +138,7 @@ const RE_STRING_DOUBLE_QUOTE_CONTENT = /^[^"\\]+/
 const RE_STRING_BACKTICK_QUOTE_CONTENT = /^[^`\\\$]+/
 const RE_STRING_ESCAPE = /^\\./
 const RE_SHEBANG = /^#!.*/
-const RE_FUNCTION_CALL_NAME =
-  /^[\w\$]+(?=\s*(\(|\=\s*(?:async\s*)?function|\=\s*(?:async\s*)?\()|\s*\=\s*(?:async\s*)?[\w\$]+\s*\=\>)/
+const RE_FUNCTION_CALL_NAME = /^[\w\$]+(?=\s*(\(|\=\s*(?:async\s*)?function|\=\s*(?:async\s*)?\()|\s*\=\s*(?:async\s*)?[\w\$]+\s*\=\>)/
 
 const RE_DECORATOR = /^@\w+/
 const RE_BACKSLASH = /^\\/

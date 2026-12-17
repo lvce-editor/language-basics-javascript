@@ -92,11 +92,7 @@ const main = async () => {
   process.chdir(`${root}/.tmp/code-mirror-javascript`)
   await execaCommand(`git checkout ${COMMIT}`)
   process.chdir(root)
-  await cp(
-    `${root}/.tmp/code-mirror-javascript/test`,
-    `${root}/.tmp/code-mirror-cases`,
-    { recursive: true },
-  )
+  await cp(`${root}/.tmp/code-mirror-javascript/test`, `${root}/.tmp/code-mirror-cases`, { recursive: true })
   await rm(`${root}/.tmp/code-mirror-cases/test-javascript.js`)
   await rm(`${root}/.tmp/code-mirror-cases/typescript.txt`)
   const allTests = await getAllTests(`${root}/.tmp/code-mirror-cases`)
