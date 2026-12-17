@@ -10,10 +10,7 @@ const REPO = 'https://github.com/mochajs/mocha'
 const COMMIT = '37deed262d4bc0788d32c66636495d10038ad398'
 
 const getTestName = (line) => {
-  return (
-    'mocha-' +
-    line.toLowerCase().trim().replaceAll(' ', '-').replaceAll('/', '-')
-  )
+  return 'mocha-' + line.toLowerCase().trim().replaceAll(' ', '-').replaceAll('/', '-')
 }
 
 const getAllTests = async (folder) => {

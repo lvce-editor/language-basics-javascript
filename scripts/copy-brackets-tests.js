@@ -10,15 +10,7 @@ const REPO = 'https://github.com/adobe/brackets'
 const COMMIT = 'd55ac606ac44e7169dbeaf959c9ed47dac6a6b9a'
 
 const getTestName = (line) => {
-  return (
-    'brackets-' +
-    line
-      .toLowerCase()
-      .trim()
-      .replaceAll(' ', '-')
-      .replaceAll('/', '-')
-      .replaceAll('.js', '')
-  )
+  return 'brackets-' + line.toLowerCase().trim().replaceAll(' ', '-').replaceAll('/', '-').replaceAll('.js', '')
 }
 
 const getAllTests = async (folder) => {

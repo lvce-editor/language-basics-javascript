@@ -10,10 +10,7 @@ const REPO = 'https://github.com/mozilla/source-map'
 const COMMIT = '60adcb064bf033702d954d6d3f9bc3635dcb744b'
 
 const getTestName = (line) => {
-  return (
-    'source-map-' +
-    line.toLowerCase().trim().replaceAll(' ', '-').replaceAll('/', '-')
-  )
+  return 'source-map-' + line.toLowerCase().trim().replaceAll(' ', '-').replaceAll('/', '-')
 }
 
 const getAllTests = async (folder) => {

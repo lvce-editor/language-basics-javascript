@@ -10,16 +10,7 @@ const REPO = 'https://github.com/tc39/test262'
 const COMMIT = 'b73f7d662d51584bfee6d3ed274b676d313b646a'
 
 const getTestName = (baseName) => {
-  return (
-    'ecma262-' +
-    baseName
-      .toLowerCase()
-      .trim()
-      .replaceAll(' ', '-')
-      .replaceAll('/', '-')
-      .replaceAll(',', '')
-      .replaceAll('_', '-')
-  )
+  return 'ecma262-' + baseName.toLowerCase().trim().replaceAll(' ', '-').replaceAll('/', '-').replaceAll(',', '').replaceAll('_', '-')
 }
 
 const getAllTests = async (folder) => {
