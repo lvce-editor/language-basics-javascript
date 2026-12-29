@@ -108,6 +108,8 @@ const RE_NUMERIC_SEPARATOR =
 
 const RE_NUMERIC = /^((0(x|X)[0-9a-fA-F]*)|(([0-9]+\.?[0-9]*)|(\.[0-9]+))((e|E)(\+|-)?[0-9]+)?)\b/
 
+// Unanchored on purpose: the tokenizer's expected output (test-syntax-highlighting) depends on this scanning behavior.
+// eslint-disable-next-line tokenizer/require-anchored-regex
 const RE_NUMERIC_OCTAL = /0(?:o|O)?[0-7][0-7_]*(n)?\b/
 const RE_LINE_COMMENT_START = /^\/\//
 const RE_LINE_COMMENT_CONTENT = /^[^\n]+/
@@ -150,7 +152,9 @@ const RE_ANYTHING = /^.+/u
 const RE_REGEX =
   /^((?:^|[^$\w\xA0-\uFFFF."'\])\s]|\b(?:return|yield))\s*)\/(?:\[(?:[^\]\\\r\n]|\\.)*\]|\\.|[^/\\\[\r\n])+\/[dgimyus]{0,7}(?=(?:\s|\/\*(?:[^*]|\*(?!\/))*\*\/)*(?:$|[\r\n,.;:})\]]|\/\/))/
 
+// eslint-disable-next-line tokenizer/require-anchored-regex -- unanchored on purpose; see RE_NUMERIC_OCTAL
 const RE_VARIABLE_NAME_SPECIAL = /\p{L}/u
+// eslint-disable-next-line tokenizer/require-anchored-regex -- unanchored on purpose; see RE_NUMERIC_OCTAL
 const RE_VARIABLE_NAME_SPECIAL_2 = /./u
 const RE_BUILTIN_CLASS =
   /^(?:Array|Object|Promise|ArrayBuffer|URL|URLSearchParams|WebSocket|FileSystemHandle|Function|StorageEvent|MessageEvent|MessageChannel|Int32Array|Boolean|String|Error|Set|RegExp|Map|WeakMap|RangeError|Date|Headers|Response|Request|Buffer|MessagePort|FileHandle|X509Certificate|Blob|HTMLElement|HTMLFormElement|Symbol|WeakSet|DataView)\b/
